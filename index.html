@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Email Spam Checker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <h1>Email Spam Checker</h1>
+    <p class="subtitle">Type an email address and get a simple spam-risk estimate.</p>
+
+    <label for="emailInput">Email address</label>
+    <input
+      id="emailInput"
+      type="text"
+      placeholder="example@email.com"
+      autocomplete="off"
+    >
+
+    <label for="modeSelect">Check mode</label>
+    <select id="modeSelect">
+      <option value="normal">Normal</option>
+      <option value="strict">Strict</option>
+    </select>
+
+    <label class="checkbox-row" for="domainCheck">
+      <input id="domainCheck" type="checkbox" checked>
+      Check for disposable email domains
+    </label>
+
+    <div class="button-row">
+      <button id="checkButton" type="button">Check Email</button>
+      <button id="resetButton" type="button" class="secondary">Reset</button>
+    </div>
+
+    <section id="result" class="result" aria-live="polite">
+      Enter an email address to begin.
+    </section>
+
+    <section class="tips">
+      <h2>What this checks</h2>
+      <ul>
+        <li>Email format</li>
+        <li>Very long names before the @ sign</li>
+        <li>Large blocks of numbers</li>
+        <li>Too many symbols like dots or dashes</li>
+        <li>Known temporary email domains</li>
+      </ul>
+    </section>
+
+    <p class="note">
+      This uses simple browser-side rules. It does not prove that an email account really exists.
+    </p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
